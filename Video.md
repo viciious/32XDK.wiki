@@ -5,8 +5,8 @@ on 32x priority levels.
 The 32x has two memory sets for displaying graphics. When one memory location is used, graphics are displayed from that location, and no graphics are displayed for the other. These two different locations are called frame buffers, and are 128k bytes each. The 32x selects between them by writing to the VDP Status register, and the frame buffer select can only be changed at any time. When one frame buffer is used, then that frame buffer is displayed on the screen, and the other frame buffer is not displayed, but reads/writes can be made from the frame buffer memory space.
 
 The difference between the frame buffer and the overwrite areas:
-Frame buffer: writing bytes of zero ignored, writing words of zero okay
-Overwrite: writing bytes or words of zero ignored **(also applies to Direct color mode)**
+* Frame buffer: writing bytes of zero ignored, writing words of zero okay
+* Overwrite: writing bytes or words of zero ignored **(also applies to Direct color mode)**
 
 The first 256 WORDS are the line table... well, the first 240 since that's the maximum number of lines the SuperVDP can output (in PAL mode). Each word is an offset for the related line in the frame buffer. It's a WORD offset, not bytes. This means that using the line table for scrolling moves 256-color pixels by two pixels at a time. Because of that, the SuperVDP has a one pixel scroll setting. Note that Sega specifies that lines start at word 256 or higher. Clearly, you cannot start a line at 0 as that's the line table itself. Starting the first line at 256 puts you beyond the line table.
 
