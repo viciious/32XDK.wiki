@@ -34,3 +34,5 @@ When the CMD INT occurs, the SH2 acknowledges the interrupt (recognized as level
 After the V-INT is processed, processing on the previously acknowledged CMD INT begins again. However, if the FRT output value changes before the SR is masked, the SH2 will judge that a higher priority level interrupt has occurred than the currently masked level (in this case level 8).  As a result, the SH2 begins to process a CMD INT (acknowledged as level 9) instead. After this CMD INT is processed, the SH2 will process the CMD INT acknowledged as a level 8 interrupt once again. This means that processing on the CMD INT will occur twice, even though it actually occurred once.  Refer to the interrupt handler in the bulletin (This code can also be found in the 32X Hardware Manual Supplement 2).
 
 (Note: this problem only occurs on the 32X.  It does not occur on the Saturn.)
+
+[32X Technical Bulletin #27 - SH2 Interrupt Problems on the 32X - [1994-12-08]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2327%20-%20SH2%20Interrupt%20Problems%20on%20the%2032X%20-%20%5B1994-12-08%5D.pdf)
