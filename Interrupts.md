@@ -19,6 +19,12 @@ The interrupt code toggles the bit in the FRT that tells it to set or clear FTOA
 So no FRT int occurs, but rather an IRL int occurs, then 16 clock cycles later, and IRL+1 int occurs... and continues to occur every 16
 cycles until the system processes the IRL int that originally occured. You need to keep the int mask high enough to ignore level 1 ints or the cpu will get interrupted every 16 clock cycles by the FRT bump.
 
+## FRT Initialization
+
+Initialization of the free run timer must be done whether or not interrupt is used in coping with SH2 interrupt.
+
+[Free running timer initialization - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2310%20-%20Free%20run%20timer%20initialization%20-%20%5B1994-09-23%5D.pdf)
+
 ## SH2 Interrupt Problems on the 32X
 
 When two or more types of interrupts are used by the SH2, an interrupt of the same level may be acknowledged twice consecutively in relation to the occurrence of a single interrupt.
