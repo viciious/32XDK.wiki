@@ -2,9 +2,9 @@ Welcome to the 32X wiki!
 
 # Technical Specifications
 
-* CPUs: Dual SH2 RISC
-* Main RAM: 256k
-* Video RAM: 256k
+* CPUs: Dual Hitachi SH-2 (SH7095) 32-bit RISC
+* Main RAM: 256KB
+* Video RAM: 256KB
 * Screen Resolutions: 320x224, 320x240
 * Clock Speed: 23 MHz
 * Color depth: 15 bits, 32768 unique colors
