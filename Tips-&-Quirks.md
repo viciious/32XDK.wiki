@@ -18,6 +18,8 @@ Simultaneously writing to the same location in SDRAM from both CPUs will most li
 
 # Hardware division
 
+The hardware division unit can work in parallel with the rest of the CPU.
+
 When a read or write instruction is issued while the division unit is operating, the read or write instruction is continuously extended until the operation ends. This means that instructions that do not access the division unit can be parallel-processed.
 
 For 64:32 bit division, the quotient is accessible from two registers: DVDNT and DVDNTL
