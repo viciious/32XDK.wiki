@@ -15,3 +15,11 @@ The SH2's cannot access SDRAM while the auto fill is executing. In practice, thi
 # Bus conflicts between the two SH2's
 
 Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
+
+# Writing to the framebuffer
+
+Be aware that writing bytes of zero (0x00) to the framebuffer does *NOTHING*. Writing words of zero (0x0000) works.
+The overwrite region ignores zero-byte writes for both bytes and words:
+- writing 0x00 is ignored
+- writing 0x0000 is ignored
+- writing 0x00ff or 0xff00 ignores the first byte and the second byte respectively
