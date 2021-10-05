@@ -52,10 +52,14 @@ After the V-INT is processed, processing on the previously acknowledged CMD INT 
 
 [32X Technical Bulletin #27 - SH2 Interrupt Problems on the 32X - [1994-12-08]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2327%20-%20SH2%20Interrupt%20Problems%20on%20the%2032X%20-%20%5B1994-12-08%5D.pdf)
 
-# The division unit
+# The division unit (DIVU)
 
 The hardware division unit can work in parallel with the rest of the CPU.
 
 When a read or write instruction is issued while the division unit is operating, the read or write instruction is continuously extended until the operation ends. This means that instructions that do not access the division unit can be parallel-processed.
 
 For 64:32 bit division, the quotient is accessible from two registers: DVDNT and DVDNTL
+
+# DMA in 16-byte mode
+
+For a 16-byte transfer, the address is incremented by +16 regardless of the SM1 and SM0 values.
