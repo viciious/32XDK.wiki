@@ -28,6 +28,8 @@ In this mode, the CRAM is used to reference the RGB values for the colors used f
 
 In this mode, the frame buffer Data is used to reference the RGB values for the colors used for each pixel. Each word in the frame buffer corresponds to one pixel. The CRAM is unused in this mode.
 
+Bit 15 is the priority (helps determine if the 32X or Genesis graphics will be on top), bits 14 to 0 are a BGR color value, where each color field is five bits.
+
 ## Mode 3, RUN LENGTH MODE
 16bpp "run length" mode: 256 simultaneous colors on screen; each pixel is both a number of pixels to display and the index of CRAM
 
