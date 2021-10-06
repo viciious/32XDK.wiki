@@ -19,7 +19,8 @@ Simultaneously writing to the same location in SDRAM from both CPUs will most li
 # Writing to the framebuffer
 
 Be aware that writing bytes of zero (0x00) to the framebuffer does *NOTHING*. Writing words of zero (0x0000) works.
-The overwrite region ignores zero-byte writes for both bytes and words:
+
+The overwrite region ignores zero-byte writes for both bytes and words. To summarize:
 - writing 0x00 is ignored
 - writing 0x0000 is ignored
 - writing 0x00ff or 0xff00 ignores the first byte and the second byte respectively
