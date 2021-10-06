@@ -23,3 +23,7 @@ The overwrite region ignores zero-byte writes for both bytes and words:
 - writing 0x00 is ignored
 - writing 0x0000 is ignored
 - writing 0x00ff or 0xff00 ignores the first byte and the second byte respectively
+
+# The advantages of using the RLE video mode
+
+If your engine is optimized for flat polygons, it probably would be faster than the other modes since you'd generally be doing a single write as opposed to several writes for each raster line of the polygon.
