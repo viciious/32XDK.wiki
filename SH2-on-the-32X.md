@@ -62,6 +62,8 @@ When a read or write instruction is issued while the division unit is operating,
 
 For 64:32 bit division, the quotient is accessible from two registers: DVDNT and DVDNTL
 
+The divider can't be saved/restored, so make sure that no function used by interrupt handlers uses the divider.
+
 # DMA in 16-byte mode
 
 For a 16-byte transfer, the address is incremented by +16 regardless of the SM1 and SM0 values.
