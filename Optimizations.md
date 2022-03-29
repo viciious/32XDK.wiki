@@ -37,6 +37,8 @@ When the frame buffer bit is toggled, it takes time (until the next VBLANK) for 
 
 The SH2 has a free bus access cycle on every longword instruction, so try to align your memory reads and writes on longword boundaries. In particular, try to insert register-to-register operations between multiply-and-accumulate instructions.
 
+Related: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100163
+
 ## Try to keep the SH2s off the bus (CPU optimization)
 
 When writing data to the frame buffer in 256 color mode try to accumulate at least two pixels in a register, and do a word/longword write.
