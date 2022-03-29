@@ -41,19 +41,19 @@ Related problem: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100163
 
 There's a workaround for this problem, which allows loops and locations to be aligned to cache boundaries in the `.data` segment. Normally doing something like this:
 ```
-       .align 4
+       .align 2
 do_col_loop_low:
         swap.w  r2,r0
 ```
 would zero-fill the padded data, which of course would not work on the SH-2, since nop is coded as 0x0009 there. `.align` does
 allow you to specify a custom zero-fill value as the second argument:
 ```
-       .align 4, 9
+       .align 2, 9
 ```
 
 However, this produces opcodes of 0x0909, which are also invalid. The solution that works is to use the `.p2alignw`:
 ```
-       .p2alignw 4, 0x0009
+       .p2alignw 2, 0x0009
 do_col_loop_low:
         swap.w  r2,r0
 ```
