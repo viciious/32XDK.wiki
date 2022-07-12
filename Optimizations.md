@@ -65,3 +65,7 @@ When writing data to the frame buffer in 256 color mode try to accumulate at lea
 If you have a routine which performs many small writes and your CPU is in split-cache mode (2k cache/2k RAM) then try to accumulate your small writes in the on-chip RAM, and then write the data to SDRAM as one big block. This avoids "handing off" the bus back and forth between the SH2s which costs 2-3 clock cycles.
 
 [The performance penalty due to bus contention has been measured to be at about 6-10%](http://gendev.spritesmind.net/forum/viewtopic.php?f=4&t=3230)
+
+## More optimizations
+
+http://cyberwarriorx.com/sh2-assembly-optimizations
