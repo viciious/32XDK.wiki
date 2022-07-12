@@ -56,7 +56,7 @@ The shift bit becomes invalid when the lower byte of the base  address set in th
 
 # Updating the palette (CRAM)
 
-You should only update the palette portion of VRAM (aka CRAM) in the vertical interrupt handler and _if and only if_ the VDP access bit is 1.
+You should only update the palette portion of VRAM (aka CRAM) _only_ in the vertical interrupt handler _if and only if_ the VDP access bit is 1.
 
 ```
 static volatile const char *new_palette;
