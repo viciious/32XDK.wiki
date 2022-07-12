@@ -66,6 +66,6 @@ If you have a routine which performs many small writes and your CPU is in split-
 
 [The performance penalty due to bus contention has been measured to be at about 6-10%](http://gendev.spritesmind.net/forum/viewtopic.php?f=4&t=3230)
 
-## More optimizations
+# More optimizations
 
 http://cyberwarriorx.com/sh2-assembly-optimizations
