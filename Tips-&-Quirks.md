@@ -29,7 +29,7 @@ The overwrite region ignores zero-byte writes for both bytes and words. To summa
 
 If your engine is optimized for flat polygons, it probably would be faster than the other modes since you'd generally be doing a single write as opposed to several writes for each raster line of the polygon.
 
-# Updating the palette
+# Interrupt handlers
 
 As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
 
@@ -37,7 +37,7 @@ As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
 
 You should only update the palette portion of VRAM (aka CRAM) in the vertical interrupt handler and _if and only if_ the VDP access bit is 1.
 
-`
+```
 static volatile const char *new_palette;
 
 void pri_vbi_handler(void)
@@ -66,4 +66,5 @@ void Hw32xSetPalette(const char *palette)
 {
     new_palette = palette;
 }
-`
+
+```
