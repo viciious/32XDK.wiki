@@ -28,3 +28,42 @@ The overwrite region ignores zero-byte writes for both bytes and words. To summa
 # The advantages of using the RLE video mode
 
 If your engine is optimized for flat polygons, it probably would be faster than the other modes since you'd generally be doing a single write as opposed to several writes for each raster line of the polygon.
+
+# Updating the palette
+
+As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
+
+# Updating the palette
+
+You should only update the palette portion of VRAM (aka CRAM) in the vertical interrupt handler and _if and only if_ the VDP access bit is 1.
+
+`
+static volatile const char *new_palette;
+
+void pri_vbi_handler(void)
+{
+    mars_vblank_count++;
+
+    if (new_palette)
+    {
+        int i;
+        volatile unsigned short *palette = &MARS_CRAM;
+
+        if ((MARS_SYS_INTMSK & MARS_SH2_ACCESS_VDP) == 0)
+		    return;
+
+        for (i = 0; i < 256; i++)
+        {
+             palette[i] = COLOR(new_palette[0] >> 3, new_palette[1] >> 3, new_palette[2] >> 3);
+             new_palette += 3;
+        }
+
+        new_palette = NULL;
+    }
+}
+
+void Hw32xSetPalette(const char *palette)
+{
+    new_palette = palette;
+}
+`
