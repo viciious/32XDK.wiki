@@ -53,3 +53,39 @@ Switching is allowed at any time, but is only valid from the next line.
 The shift bit becomes invalid when the lower byte of the base  address set in the line table is $FF. Therefore, make sure the lower byte in the table is not $FF when using shift.
 
 [32X Technical Bulletin #14 - VDP shift bit precaution - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2314%20-%20VDP%20shift%20bit%20precaution%20-%20%5B1994-09-23%5D.pdf)
+
+# Updating the palette (CRAM)
+
+You should only update the palette portion of VRAM (aka CRAM) in the vertical interrupt handler and _if and only if_ the VDP access bit is 1.
+
+```
+static volatile const char *new_palette;
+
+void pri_vbi_handler(void)
+{
+    mars_vblank_count++;
+
+    if (new_palette)
+    {
+        int i;
+        volatile unsigned short *palette = &MARS_CRAM;
+
+        if ((MARS_SYS_INTMSK & MARS_SH2_ACCESS_VDP) == 0)
+		    return;
+
+        for (i = 0; i < 256; i++)
+        {
+             palette[i] = COLOR(new_palette[0] >> 3, new_palette[1] >> 3, new_palette[2] >> 3);
+             new_palette += 3;
+        }
+
+        new_palette = NULL;
+    }
+}
+
+void Hw32xSetPalette(const char *palette)
+{
+    new_palette = palette;
+}
+
+```
