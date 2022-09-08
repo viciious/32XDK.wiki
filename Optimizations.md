@@ -13,7 +13,7 @@ There are several types of optimization applicable to the 32x:
 
 This is basic processor-specific optimization.
 
-## Example - Align memory access on longword boundaries
+### Example - Align memory access on longword boundaries
 
 The SH2 has a free bus access cycle on every longword instruction, so try to align your memory reads and writes on longword boundaries. In particular, try to insert register-to-register operations between multiply-and-accumulate instructions.
 
@@ -58,7 +58,7 @@ The 68000 fights with the SH2 for ROM access, and tends to hog the ROM since it 
 
 There is typically a lot of wasted time in programs waiting for certain hardware events to happen. Typically these circumstances aren't very obvious.
 
-## Example - Salvaging frame buffer swap time
+### Example - Salvaging frame buffer swap time
 When the frame buffer bit is toggled, it takes time (until the next VBLANK) for the frame buffer to change. Usually most games immediately busy-wait for the bit to change state, which is very bad. There is usually quite a bit of CPU time which can be recovered if the game code flow is reordered in this fashion:
 
   1. Toggle frame buffer bit
