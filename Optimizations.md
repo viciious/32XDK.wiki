@@ -46,6 +46,10 @@ If you have a routine which performs many small writes and your CPU is in split-
 
 [The performance penalty due to bus contention has been measured to be at about 6-10%](http://gendev.spritesmind.net/forum/viewtopic.php?f=4&t=3230)
 
+### Assembly optimizations
+
+http://cyberwarriorx.com/sh2-assembly-optimizations
+
 ## Bus bandwidth optimization
 
 Since the three processors of the SH2 share the ROM, and the two SH2s share ROM, there tends to be much bus contention. Reducing bus usage by performing fewer reads and writes helps considerably.
@@ -75,7 +79,3 @@ There are many useful bits of hardware in the 32x; some are:
 * Run-length mode
 * Scanline start table
 * SH2 DMA
-
-# More optimizations
-
-http://cyberwarriorx.com/sh2-assembly-optimizations
