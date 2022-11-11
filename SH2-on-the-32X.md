@@ -75,3 +75,37 @@ The 32X is hardwired to do burst reads on the sdram, and single writes. That mea
 # CPU cache bus width
 
 The internal cache bus width isn't specified directly, but a couple things allow you to assume it either IS 32 bits, or is fast enough to not matter - the HW manual says it takes one cycle to fetch the data for the CPU regardless of the size requested, and it says the cache data bus uses four longwords to fill the cache AND that the cache data bus is what the CPU reads to get the data, therefore the cache data width is indeed 32 bits.
+
+# Internal I/O Register Access Cycles
+
+[32X Technical Bulletin #32 - SH2 Internal IO Register Access Cycles - [1994-12-08]](https://drive.google.com/uc?id=1TtRFAttlplnrRoDB588VDlQpfzhbx02I)
+
+| Module Name Minimum | Number of Cycles |
+| ------------------- | ---------------- |
+| BSC | 3 | 
+| DMAC | 3 |
+| DIV | 3 |
+| UBC| 3 |
+| INTC | 4 |
+| MDC (CCR, SBYCR) | 4 |
+| FRT | 11 |
+| WDT | 11 |
+| SCI | 11 |
+
+Access to the internal I/O is done in the following sequence:
+1. A wait occurs if the bus is determined to be busy 1 cycle after the internal I/O access
+begins.
+2. Internal I/O access occurs after the bus master completes the use of the bus.
+3. After access to the internal I/O is completed, bus access is enabled for the other bus master on hold.
+
+Therefore, the access time to the internal I/O = Wait time + minimum number of cycles
+
+## Bus Masters
+
+### DMA via DMAC
+When cycle stealing, the bus is released for each access. During burst transfers,
+the bus is released after 1 burst is completed.
+
+### Bus Request
+For example, when the slave side has the bus right, the master side's internal I/O
+access will be on wait status until the slave side releases the bus right.
