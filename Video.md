@@ -58,7 +58,7 @@ The shift bit becomes invalid when the lower byte of the base  address set in th
 
 You should only update the palette portion of VRAM (aka CRAM) _only_ in the vertical interrupt handler _if and only if_ the VDP access bit is 1.
 
-```
+```c
 static volatile const char *new_palette;
 
 void pri_vbi_handler(void)
