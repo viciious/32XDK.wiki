@@ -41,7 +41,7 @@ If your engine is optimized for flat polygons, it probably would be faster than 
 # SuperVDP
 The SuperVDP fill data is a single word that is repeatedly stored to the frame buffer. Please note that the fill cannot cross a 256 word boundary, and has a max length of 256 words. This makes it rather limited for use. With a little effort, you can use the fill hardware for solid poly raster line drawing, which is probably what Sega meant for the fill hardware. While the SH2 rasterizes the poly, the fill hardware actually draws the solid, single-color raster line. That's great for games like Virtua Racing. You can use it to clear the frame buffer, but you'll need to loop over filling sections of 256 words to fill the entire buffer. That may be the fastest way to clear the buffer, but whether or not it's the BEST way depends on the game. As mentioned before, you might not need to clear the buffer at all.
 
-## Auto Fill and DRAM (VRAM) access
+### Auto Fill and DRAM (VRAM) access
 
 The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practice, this means the following:
 - only one SH2 can use the filler
