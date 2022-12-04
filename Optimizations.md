@@ -75,7 +75,7 @@ When the frame buffer bit is toggled, it takes time (until the next VBLANK) for 
 ## Using special hardware effectively
 
 There are many useful bits of hardware in the 32x; some are:
-* Autofill mode
-* Run-length mode
-* Scanline start table
+* [Autofill mode](Video#supervdp)
+* [Run-length mode](Video#mode-3-run-length-mode)
+* [Scanline start table](Video#scanline-table)
 * SH2 DMA
