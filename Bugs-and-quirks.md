@@ -69,7 +69,7 @@ Total of 12 bytes
 
 ## Interrupt handlers
 
-As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
+As a rule of thumb, all interrupt handlers on both SH-2's and the 68K must run from RAM.
 
 ## Word-RAM-to-VRAM-capture-DMA
 
