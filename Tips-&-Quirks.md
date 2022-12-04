@@ -16,19 +16,6 @@ The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practic
 
 Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
 
-# Writing to the framebuffer
-
-Be aware that writing bytes of zero (0x00) to the framebuffer does *NOTHING*. Writing words of zero (0x0000) works.
-
-The overwrite region ignores zero-byte writes for both bytes and words. To summarize:
-- writing 0x00 is ignored
-- writing 0x0000 is ignored
-- writing 0x00ff or 0xff00 ignores the first byte and the second byte respectively
-
-# The advantages of using the RLE video mode
-
-If your engine is optimized for flat polygons, it probably would be faster than the other modes since you'd generally be doing a single write as opposed to several writes for each raster line of the polygon.
-
 # Interrupt handlers
 
 As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
