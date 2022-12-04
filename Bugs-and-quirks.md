@@ -55,12 +55,20 @@ Total of 12 bytes
 
 When a CD is used, Word-RAM-to-VRAM-capture-DMA has a problem in the timing of data fetch, and since data becomes undefined, it can not be used.
 
+# Bus conflicts between the two SH2's
+
+Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
+
 # VDP shift bit precaution
 
 The shift bit becomes invalid when the lower byte of the base address set in the line table is $FF. Therefore, make sure the lower byte in the table is not $FF when using shift.
 
 [32X Technical Bulletin #14 - VDP shift bit precaution - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2314%20-%20VDP%20shift%20bit%20precaution%20-%20%5B1994-09-23%5D.pdf)
 
-# Bus conflicts between the two SH2's
+# VDP Auto Fill and DRAM (VRAM) access
 
-Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
+The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practice, this means the following:
+- only one SH2 can use the filler
+- MUST run from cart
+- not access DRAM while the fill is in progress
+- the other SH2 must not access DRAM during that time as well
