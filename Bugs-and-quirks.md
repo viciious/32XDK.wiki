@@ -55,6 +55,8 @@ Total of 12 bytes
 
 When a CD is used, Word-RAM-to-VRAM-capture-DMA has a problem in the timing of data fetch, and since data becomes undefined, it can not be used.
 
-# Screen shift register
+# VDP shift bit precaution
 
-In the 32X VDP, the shift bit becomes invalid when die lower byte of the base address set in the line table is $FF. Therefore, make sure the lower byte in the table is not $FF when using shift.
+The shift bit becomes invalid when the lower byte of the base address set in the line table is $FF. Therefore, make sure the lower byte in the table is not $FF when using shift.
+
+[32X Technical Bulletin #14 - VDP shift bit precaution - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2314%20-%20VDP%20shift%20bit%20precaution%20-%20%5B1994-09-23%5D.pdf)
