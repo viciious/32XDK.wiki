@@ -11,6 +11,8 @@ The difference between the frame buffer and the overwrite areas:
 * Frame buffer: writing bytes of zero ignored, writing words of zero okay
 * Overwrite: writing bytes or words of zero ignored **(also applies to Direct color mode)**
 
+## Scanline table
+
 The first 256 WORDS are the line table... well, the first 240 since that's the maximum number of lines the SuperVDP can output (in PAL mode). Each word is an offset for the related line in the frame buffer. It's a WORD offset, not bytes. This means that using the line table for scrolling moves 256-color pixels by two pixels at a time. Because of that, the SuperVDP has a one pixel scroll setting. Note that Sega specifies that lines start at word 256 or higher. Clearly, you cannot start a line at 0 as that's the line table itself. Starting the first line at 256 puts you beyond the line table.
 
 # The VDP Modes
