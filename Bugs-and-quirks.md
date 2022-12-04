@@ -1,4 +1,6 @@
-# Unified interrupt handler
+# SH-2
+
+## Unified interrupt handler
 
 Toshiyasu Morita, Programming the 32x FAQ
 
@@ -10,7 +12,7 @@ Toshiyasu Morita, Programming the 32x FAQ
 
 >To mask interrupts on the 32x you must put a "2" into the SR - putting a zero will allow the free-running timer to trigger interrupts, since it toggles the least significant bit of the interrupt request lines, which causes it to generate interrupt 0 and interrupt 1 requests continuously which will cause a degradation of CPU performance.
 
-## FRT Bumping
+### FRT Bumping
 
 In the schematics, FTOA (FRTimer Output A) is connected directly to /IRL0 (on both CPUs). The FRT int is disabled, but the FRT is running with it set to set or clear the timer compare output when compare register A matches the FRT counter. The register is set to 1. It is also set to clear the FRT counter when the compare is equal. So the FRT is always running - counting up to 1, then setting/clearing FTOA, and clearing the counter, then counting up to 1 again.
 
@@ -19,21 +21,21 @@ The interrupt code toggles the bit in the FRT that tells it to set or clear FTOA
 So no FRT int occurs, but rather an IRL int occurs, then 16 clock cycles later, and IRL+1 int occurs... and continues to occur every 16
 cycles until the system processes the IRL int that originally occured. You need to keep the int mask high enough to ignore level 1 ints or the cpu will get interrupted every 16 clock cycles by the FRT bump.
 
-# FRT Initialization
+## FRT Initialization
 
 Initialization of the free run timer must be done whether or not interrupt is used in coping with SH2 interrupt.
 
 [Free running timer initialization - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2310%20-%20Free%20run%20timer%20initialization%20-%20%5B1994-09-23%5D.pdf)
 
-# SH2 Interrupt Problems on the 32X
+## Interrupt Problems on the 32X
 
 When two or more types of interrupts are used by the SH2, an interrupt of the same level may be acknowledged twice consecutively in relation to the occurrence of a single interrupt.
 
-## Example
+### Example
 
 [[https://github.com/viciious/32XDK/blob/main/images/tech_27.png|alt=tech_27.png]]
 
-## Explanation
+### Explanation
 
 When the CMD INT occurs, the SH2 acknowledges the interrupt (recognized as level 8) and starts to process it.  However, if a V-INT occurs before the SR is masked, the SH2 processes the V-INT instead since it has higher priority than the currently masked level (in this case, 8).  Moreover, the FRT is set and the V-INT is cleared during this process, changing the external interrupt level as a result.
 
@@ -43,17 +45,19 @@ After the V-INT is processed, processing on the previously acknowledged CMD INT 
 
 [32X Technical Bulletin #27 - SH2 Interrupt Problems on the 32X - [1994-12-08]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2327%20-%20SH2%20Interrupt%20Problems%20on%20the%2032X%20-%20%5B1994-12-08%5D.pdf)
 
-# 68K interrupts & RV bit = 1
+## Bus conflicts between the two SH2's
+
+Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
+
+# 68K
+
+## 68K interrupts & RV bit = 1
 
 All 68000 interrupts must be prohibited during the period that the RV bit = 1.
 
 [32X Technical Bulletin #9 - 68K interrupts & RV bit = 1 - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%239%20-%2068K%20interrupts%20%26%20RV%20bit%20%3D%201%20-%20%5B1994-09-23%5D.pdf)
 
-# Interrupt handlers
-
-As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
-
-# About ROM read when RV=1 
+## About ROM read when RV=1 
 The following address data not normally read When RV=1: 
 * $1070 - $1073 (4 bytes)
 * $2070 - $2073 (4 bytes)
@@ -61,21 +65,25 @@ The following address data not normally read When RV=1:
 
 Total of 12 bytes 
 
-# Word-RAM-to-VRAM-capture-DMA
+# General
+
+## Interrupt handlers
+
+As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
+
+## Word-RAM-to-VRAM-capture-DMA
 
 When a CD is used, Word-RAM-to-VRAM-capture-DMA has a problem in the timing of data fetch, and since data becomes undefined, it can not be used.
 
-# Bus conflicts between the two SH2's
+# SuperVDP
 
-Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
-
-# VDP shift bit precaution
+## Shift bit precaution
 
 The shift bit becomes invalid when the lower byte of the base address set in the line table is $FF. Therefore, make sure the lower byte in the table is not $FF when using shift.
 
 [32X Technical Bulletin #14 - VDP shift bit precaution - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2314%20-%20VDP%20shift%20bit%20precaution%20-%20%5B1994-09-23%5D.pdf)
 
-# VDP Auto Fill and DRAM (VRAM) access
+## Auto Fill and DRAM (VRAM) access
 
 The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practice, this means the following:
 - only one SH2 can use the filler
