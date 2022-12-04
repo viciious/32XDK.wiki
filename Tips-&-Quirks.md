@@ -6,11 +6,11 @@ All 68000 interrupts must be prohibited during the period that the RV bit = 1.
 
 # VDP Auto Fill and SDRAM access
 
-The SH2's cannot access SDRAM while the auto fill is executing. In practice, this means the following:
+The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practice, this means the following:
 - only one SH2 can use the filler
 - MUST run from cart
-- not access SDRAM while the fill is in progress
-- the other SH2 must not access SDRAM during that time as well
+- not access DRAM while the fill is in progress
+- the other SH2 must not access DRAM during that time as well
 
 # Bus conflicts between the two SH2's
 
