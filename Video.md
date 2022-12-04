@@ -13,7 +13,6 @@ The difference between the frame buffer and the overwrite areas:
 
 The first 256 WORDS are the line table... well, the first 240 since that's the maximum number of lines the SuperVDP can output (in PAL mode). Each word is an offset for the related line in the frame buffer. It's a WORD offset, not bytes. This means that using the line table for scrolling moves 256-color pixels by two pixels at a time. Because of that, the SuperVDP has a one pixel scroll setting. Note that Sega specifies that lines start at word 256 or higher. Clearly, you cannot start a line at 0 as that's the line table itself. Starting the first line at 256 puts you beyond the line table.
 
-
 # The VDP Modes
 * PAL = 240 lines of video, screen is refreshed 50 times per second
 * NTSC = 224 lines of video, screen is refreshed 60 times per second
@@ -39,11 +38,16 @@ This is a weird mode for the 32X, although there are many purposes for it. A pix
 
 If your engine is optimized for flat polygons, it probably would be faster than the other modes since you'd generally be doing a single write as opposed to several writes for each raster line of the polygon.
 
-
 # SuperVDP
 The SuperVDP fill data is a single word that is repeatedly stored to the frame buffer. Please note that the fill cannot cross a 256 word boundary, and has a max length of 256 words. This makes it rather limited for use. With a little effort, you can use the fill hardware for solid poly raster line drawing, which is probably what Sega meant for the fill hardware. While the SH2 rasterizes the poly, the fill hardware actually draws the solid, single-color raster line. That's great for games like Virtua Racing. You can use it to clear the frame buffer, but you'll need to loop over filling sections of 256 words to fill the entire buffer. That may be the fastest way to clear the buffer, but whether or not it's the BEST way depends on the game. As mentioned before, you might not need to clear the buffer at all.
 
-**Another limitation: you cannot use SDRAM and fill at the same time. Only one SH2 can use the filler, MUST run from cart, and not access SDRAM while the fill is in progress. The other SH2 must not access SDRAM during that time as well.**
+## Auto Fill and DRAM (VRAM) access
+
+The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practice, this means the following:
+- only one SH2 can use the filler
+- MUST run from cart
+- not access DRAM while the fill is in progress
+- the other SH2 must not access DRAM during that time as well
 
 # The screen shift control register
 
