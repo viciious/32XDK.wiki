@@ -6,10 +6,10 @@ The following address data not normally read When RV=1:
 
 Total of 12 bytes 
 
-* Word-RAM-to-VRAM-capture-DMA
+# Word-RAM-to-VRAM-capture-DMA
 
 When a CD is used, Word-RAM-to-VRAM-capture-DMA has a problem in the timing of data fetch, and since data becomes undefined, it can not be used.
 
-* Screen shift register
+# Screen shift register
 
 In the 32X VDP, the shift bit becomes invalid when die lower byte of the base address set in the line table is $FF. Therefore, make sure the lower byte in the table is not $FF when using shift. 
