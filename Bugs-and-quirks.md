@@ -43,6 +43,16 @@ After the V-INT is processed, processing on the previously acknowledged CMD INT 
 
 [32X Technical Bulletin #27 - SH2 Interrupt Problems on the 32X - [1994-12-08]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%2327%20-%20SH2%20Interrupt%20Problems%20on%20the%2032X%20-%20%5B1994-12-08%5D.pdf)
 
+# 68K interrupts & RV bit = 1
+
+All 68000 interrupts must be prohibited during the period that the RV bit = 1.
+
+[32X Technical Bulletin #9 - 68K interrupts & RV bit = 1 - [1994-09-23]](https://github.com/viciious/32XDK/blob/main/bulletins/32X%20Technical%20Bulletin%20%239%20-%2068K%20interrupts%20%26%20RV%20bit%20%3D%201%20-%20%5B1994-09-23%5D.pdf)
+
+# Interrupt handlers
+
+As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
+
 # About ROM read when RV=1 
 The following address data not normally read When RV=1: 
 * $1070 - $1073 (4 bytes)
