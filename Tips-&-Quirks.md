@@ -12,10 +12,6 @@ The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practic
 - not access DRAM while the fill is in progress
 - the other SH2 must not access DRAM during that time as well
 
-# Bus conflicts between the two SH2's
-
-Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
-
 # Interrupt handlers
 
 As a rule of thumb, all interrupt handlers on both SH-2's must run from SDRAM.
