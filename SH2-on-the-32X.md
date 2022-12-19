@@ -9,6 +9,10 @@ The ABI for SuperH is to pass the first four parameters in r4 to r7, and any oth
 
 The SH-2 and 32X hardware is all big-endian.
 
+# Clock cycles
+
+The SH2 has a five stage pipeline - each instruction takes (nearly always with a few exceptions) five cycles to complete. However, the pipe can be loaded on each cycle, so after five cycles for the first instruction, all further instructions complete on the next cycle for an effective cycle count of one. Conditional branching can result in the pipe being flushed, meaning four more cycles. You'll want to read the pipeline section of the Hitachi SH2 Programming Manual for details (section 7). In general, though, you can count most instructions as one cycle long... as long as the code is cached and makes no outside memory fetches/stores. 
+
 # The division unit (DIVU)
 
 The hardware division unit can work in parallel with the rest of the CPU.
