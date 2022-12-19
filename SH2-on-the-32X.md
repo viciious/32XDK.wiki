@@ -29,11 +29,9 @@ The divider can't be saved/restored, so make sure that no function used by inter
 
 # DMA in 16-byte mode
 
+Note, the DMA in the SH2 can use this burst mode when put in 16-byte mode. If you're trying to get the best speed from DMA, put the source data on 16 byte boundaries, and use the 16 byte transfer word size.
+
 For a 16-byte transfer, the address is incremented by +16 regardless of the SM1 and SM0 values.
-
-# Memory access
-
-The 32X is hardwired to do burst reads on the sdram, and single writes. That means a read of 8 words (one cache line) is done in 12 cycles, or 1.5 cycles per word. However, even when reading a single word that is uncached, it still does a burst read - 8 words are read in 12 cycles, and the other 7 are tossed out. So reading an uncached word in sdram is the slowest thing you can do on the SH2s. You'd be better off putting the variable in vram than sdram! Keeping in mind the burst reads on the SH2 is one of the key things to remember when designing code for the 32X when trying to get as much speed as possible. Note, the DMA in the SH2 can use this burst mode when put in 16-byte mode. If you're trying to get the best speed from DMA, put the source data on 16 byte boundaries, and use the 16 byte transfer word size.
 
 # CPU cache bus width
 
@@ -66,8 +64,7 @@ Therefore, the access time to the internal I/O = Wait time + minimum number of c
 ## Bus Masters
 
 ### DMA via DMAC
-When cycle stealing, the bus is released for each access. During burst transfers,
-the bus is released after 1 burst is completed.
+When cycle stealing, the bus is released for each access. During burst transfers, the bus is released after 1 burst is completed.
 
 ### Bus Request
 For example, when the slave side has the bus right, the master side's internal I/O
