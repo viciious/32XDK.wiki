@@ -40,6 +40,7 @@ The internal cache bus width isn't specified directly, but a couple things allow
 # Access Timing of each CPU to 32X Block
 
 The timing sequence when the CPU accesses the peripheral is called a bus cycle, and takes a minimum of 4 Clock with 68000 and 2 Clock with SH2*. In addition, wait time is created on the CPU side due to the difference of the peripheral and operating speeds. 1 Wait means that the minimum bus cycle + 1 Clock is necessary in the access. A wait is required for all 32X blocks (as shown below) to access from 68000 and SH2 in response to the process contents and operation status.
+
 _* Besides inputting a Wait signal from the outside, SH2 can input Wait by setting the built-in bus state controller, but after implementing boot ROM only external Wait is set._
 
 ## 32X Mode and Cartridge ROM
@@ -56,8 +57,9 @@ _* Besides inputting a Wait signal from the outside, SH2 can input Wait by setti
 | 68K (Read) | 2 | 4 |
 | 68K (Write) | 0 | 0 |
 
-Write access to the SH2 frame buffer assumes continuous accessing without an Idle Cycle. When the Idle Cycle is inserted between accesses, the next access time is shortened only by the number entered by the Idle Cycle. (The next access time cannot be shorter than a minimum cycle of 3
-clock)
+Write access to the SH2 frame buffer assumes continuous accessing without an Idle Cycle. When the Idle Cycle is inserted between accesses, the next access time is shortened only by the number entered by the Idle Cycle (the next access time cannot be shorter than a minimum cycle of 3
+clock).
+
 A 4 word component of FIFO is held for frame buffer writing. Thus, 5 Clock is required if FIFO is FULL and 3 Clock is required if FIFO is not FULL.
 
 ## Palette
@@ -92,7 +94,7 @@ The 32X SDRAM is specialized for the "replace" in the case of the SH2 cache miss
 
 | Op | time |
 | --- | ---------|
-| Read | 12 Clock / 8 Word |
+| Read | 12 Clock / 8 Words |
 | Write | 2 Clock / 1 Word |
 
 _* 8-Word burst mod of read is a read operation that takes data in batches of 8 word components from the first address specified by the word address. Because 8 word corresponds to a single line cache, there will be conformity when a cache miss-hit occurs and line data is replaced. But when the SDRAM is read using cache-through, even if the data to be read is only a single word, the access operation to the SH2 SDRAM is 8-word-burst-read-fixed, and action time is required by that amount._
