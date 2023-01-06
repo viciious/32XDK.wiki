@@ -37,6 +37,66 @@ For a 16-byte transfer, the address is incremented by +16 regardless of the SM1 
 
 The internal cache bus width isn't specified directly, but a couple things allow you to assume it either IS 32 bits, or is fast enough to not matter - the HW manual says it takes one cycle to fetch the data for the CPU regardless of the size requested, and it says the cache data bus uses four longwords to fill the cache AND that the cache data bus is what the CPU reads to get the data, therefore the cache data width is indeed 32 bits.
 
+# Access Timing of each CPU to 32X Block
+
+The timing sequence when the CPU accesses the peripheral is called a bus cycle, and takes a minimum of 4 Clock with 68000 and 2 Clock with SH2*. In addition, wait time is created on the CPU side due to the difference of the peripheral and operating speeds. 1 Wait means that the minimum bus cycle + 1 Clock is necessary in the access. A wait is required for all 32X blocks (as shown below) to access from 68000 and SH2 in response to the process contents and operation status.
+_* Besides inputting a Wait signal from the outside, SH2 can input Wait by setting the built-in bus state controller, but after implementing boot ROM only external Wait is set._
+
+## 32X Mode and Cartridge ROM
+| CPU | min wait | max wait |
+| --- | ---------|--------- |
+| SH2 (Read/Write) | 6 | 15 |
+| 68K (Read/Write) | 0 |  5 |
+
+## Frame Buffer
+| CPU | min wait | max wait |
+| --- | ---------|--------- |
+| SH2 (Read) | 5 | 12 |
+| SH2 (Write) | 1 | 3 |
+| 68K (Read) | 2 | 4 |
+| 68K (Write) | 0 | 0 |
+
+Write access to the SH2 frame buffer assumes continuous accessing without an Idle Cycle. When the Idle Cycle is inserted between accesses, the next access time is shortened only by the number entered by the Idle Cycle. (The next access time cannot be shorter than a minimum cycle of 3
+clock)
+A 4 word component of FIFO is held for frame buffer writing. Thus, 5 Clock is required if FIFO is FULL and 3 Clock is required if FIFO is not FULL.
+
+## Palette
+| CPU | min wait |
+| --- | ---------|
+| SH2 (Read/Write) | 5 ~ 64 μsec |
+| 68K (Read) | 2 ~ 64 μsec |
+| 68K (Write) | 3 ~ 64 μsec |
+
+Wait number 64 μsec means that a wait of a 1 line component display is required. (If access to the palette competes with the CPU and VDP, a wait of a 1 line component is required in the CPU side).
+
+## VDP Register
+| CPU | wait (const) |
+| --- | ---------|
+| SH2 (Read/Write) | 5 |
+| 68K (Read) | 2 |
+| 68K (Write) | 0 |
+
+## System Register
+| CPU | wait (const) |
+| --- | ---------|
+| SH2 (Read/Write) | 1 |
+| 68K (Read/Write) | 0 |
+
+## Boot ROM
+| CPU | wait (const) |
+| --- | ---------|
+| SH2 (Read) | 1 |
+
+## SDRAM Access Time
+The 32X SDRAM is specialized for the "replace" in the case of the SH2 cache miss, and read transfers in the 8 word bursts mode* while write transfers in the 1 word single mode. Access time is fixed at the following values:
+
+| Op | time |
+| --- | ---------|
+| Read | 12 Clock / 8 Word |
+| Write | 2 Clock / 1 Word |
+
+_* 8-Word burst mod of read is a read operation that takes data in batches of 8 word components from the first address specified by the word address. Because 8 word corresponds to a single line cache, there will be conformity when a cache miss-hit occurs and line data is replaced. But when the SDRAM is read using cache-through, even if the data to be read is only a single word, the access operation to the SH2 SDRAM is 8-word-burst-read-fixed, and action time is required by that amount._
+
 # Internal I/O Register Access Cycles
 
 [32X Technical Bulletin #32 - SH2 Internal IO Register Access Cycles - [1994-12-08]](https://drive.google.com/uc?id=1TtRFAttlplnrRoDB588VDlQpfzhbx02I)
