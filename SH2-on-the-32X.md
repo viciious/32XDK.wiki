@@ -27,7 +27,11 @@ For 64:32 bit division, the quotient is accessible from two registers: DVDNT and
 
 The divider can't be saved/restored, so make sure that no function used by interrupt handlers uses the divider.
 
-# DMA in 16-byte mode
+# DMA
+
+The SH2 processors have two Direct Memory Access Controllers (each). These allow you to set a source from which to fetch data, a destination to store the data to, a count of how much data to transfer, and a control register to tell the channel things like whether or not to increment or decrement (or neither) the source and destination, how big the data units to be transferred are (byte/word/long/16 bytes), if the transfer is done, if there was an error, and to generate an interrupt when the transfer is done.
+
+## DMA in 16-byte mode
 
 Note, the DMA in the SH2 can use this burst mode when put in 16-byte mode. If you're trying to get the best speed from DMA, put the source data on 16 byte boundaries, and use the 16 byte transfer word size.
 
