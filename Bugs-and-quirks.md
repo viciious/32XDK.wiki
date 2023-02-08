@@ -49,9 +49,9 @@ After the V-INT is processed, processing on the previously acknowledged CMD INT 
 
 Simultaneously writing to the same location in SDRAM from both CPUs will most likely lock up the system due to bus conflict.
 
-# 68K
+# 68000
 
-## 68K interrupts & RV bit = 1
+## 68000 interrupts & RV bit = 1
 
 All 68000 interrupts must be prohibited during the period that the RV bit = 1.
 
@@ -64,6 +64,13 @@ The following address data not normally read When RV=1:
 * $3070 - $3073 (4 bytes)
 
 Total of 12 bytes 
+
+# Z80
+
+32X Technical Notes:
+
+15. Z80 writes to $84000-$9FFFFF and $A15100-$A153FF will lock the 68000. Writes to MD work RAM and PSG are allowed.
+22. The Z80 bank shift register must not be set to $000000-$3FFFFF or $840000-$9FFFFF. The 68000 may get inconsistent data, and the 32X registers may become corrupted.
 
 # General
 
