@@ -8,8 +8,10 @@ The 32x can generate a maximum color palette of 32768 colors. There is also a pr
 The 32x has two memory sets for displaying graphics. When one memory location is used, graphics are displayed from that location, and no graphics are displayed for the other. These two different locations are called frame buffers, and are 128k bytes each. The 32x selects between them by writing to the VDP Status register, and the frame buffer select can only be changed at any time. When one frame buffer is used, then that frame buffer is displayed on the screen, and the other frame buffer is not displayed, but reads/writes can be made from the frame buffer memory space.
 
 The difference between the frame buffer and the overwrite areas:
-* Frame buffer: writing bytes of zero ignored, writing words of zero okay
-* Overwrite: writing bytes or words of zero ignored **(also applies to Direct color mode)**
+* Frame buffer: writing bytes of zero ignored, writing words of zero okay. Address range: 0x24000000 - 0x24020000
+* Overwrite: writing bytes or words of zero ignored **(also applies to Direct color mode)** Address range: 0x24020000 - 0x24040000
+
+There's also an undocumented mirror for the framebuffer at address range 0x24040000 - 0x24060000 used by the prototype game "Soulstar X" [link](https://github.com/ares-emulator/ares/issues/744)
 
 ## Scanline table
 
