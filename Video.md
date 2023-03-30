@@ -9,7 +9,7 @@ The 32x has two memory sets for displaying graphics. When one memory location is
 
 The difference between the frame buffer and the overwrite areas:
 * Frame buffer: writing bytes of zero ignored, writing words of zero okay. Address range: 0x24000000 - 0x24020000
-* Overwrite: writing bytes or words of zero ignored **(also applies to Direct color mode)** Address range: 0x24020000 - 0x24040000
+* Overwrite: writing bytes or words of zero ignored **(also applies to Direct color mode)**. Address range: 0x24020000 - 0x24040000
 
 There's also an undocumented mirror for the framebuffer at address range 0x24040000 - 0x24060000 used by the prototype game "Soulstar X" [link](https://github.com/ares-emulator/ares/issues/744)
 
