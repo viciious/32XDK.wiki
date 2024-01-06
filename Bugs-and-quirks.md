@@ -107,3 +107,5 @@ Tom Forsyth, programmer
 > So to explain this I wrote some code on-screen, compiled, ran the test, to show coloured scanlines (old-school demo coder style) and you could clearly see the performance delta.
 
 > People came up to me afterwards and said how bizarre it was to see someone coding live on-stage at a dev conference. In retrospect it was only because the tools were so reliable that it was a sane thing to do!
+
+![page 225 of the programming manual](https://github.com/viciious/32XDK/assets/1173058/221faa3e-a151-4e40-8542-215fed7cb330)
