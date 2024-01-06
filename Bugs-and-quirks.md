@@ -12,6 +12,29 @@ Toshiyasu Morita, Programming the 32x FAQ
 
 >To mask interrupts on the 32x you must put a "2" into the SR - putting a zero will allow the free-running timer to trigger interrupts, since it toggles the least significant bit of the interrupt request lines, which causes it to generate interrupt 0 and interrupt 1 requests continuously which will cause a degradation of CPU performance.
 
+## Miscellaneous
+
+Tom Forsyth, programmer
+
+> I worked for Sega Europe as a summer job during university - Chris Newcombe ran that group and knew me from working at Microprose together. I went up to Leeds(?) to... I've forgotten the name of the company now... to help them shake out the assembler/debugger toolchain.
+
+> There I got a few very simple triangle-rendering routines working. Overall it was a really nice debugging environment. As long as you ignored the Megadrive part it was a lovely simple machine - two SH2 CPUs, a simple 256-colour framebuffer, and that was about it.
+
+> It was called "Mars" at the time - as the little brother to "Saturn". Of course they changed that later. The initial dev kit was a simple single board with everything on it - the Genesis and Mars bits all as one board, and some memory to emulate a ROM. Hook it up to a PC and go.
+
+> Whereas when we got the Saturn dev kits, it was a girder box about two feet in each dimension with an absolute mess of boards in it. Ferociously complex machine. I left the other folks to that, stuck with my Mars.
+
+> Earliest thing I remember running was the Virtua Racing port. It was so smooth - just a lovely thing to play. I wrote a bunch of flat-shaded and textured triangle rendering routines and did a bunch of performance testing.
+
+> I think that was also my first presentation at a dev conference as well. I did a session on low-level optimisation. The SH2s had odd pipelining
+where one multiply cost 3 clocks, but if you started a second multiply it only cost 2 clocks more. So you got 2 multiplies in 5 clocks.
+
+> So to explain this I wrote some code on-screen, compiled, ran the test, to show coloured scanlines (old-school demo coder style) and you could clearly see the performance delta.
+
+> People came up to me afterwards and said how bizarre it was to see someone coding live on-stage at a dev conference. In retrospect it was only because the tools were so reliable that it was a sane thing to do!
+
+> I also remember getting a dump of the Doom codebase and being asked if I could squeeze any more perf out of it, since I was the performance expert. I tried a whole bunch of things, but I didn't manage to make it any faster - it was pretty nice code already.
+
 ### FRT Bumping
 
 In the schematics, FTOA (FRTimer Output A) is connected directly to /IRL0 (on both CPUs). The FRT int is disabled, but the FRT is running with it set to set or clear the timer compare output when compare register A matches the FRT counter. The register is set to 1. It is also set to clear the FRT counter when the compare is equal. So the FRT is always running - counting up to 1, then setting/clearing FTOA, and clearing the counter, then counting up to 1 again.
