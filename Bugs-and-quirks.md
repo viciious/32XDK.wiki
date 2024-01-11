@@ -103,6 +103,7 @@ The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practic
 - 24000000 - 24020000 DRAM
 - 24020000 - 24040000 OVERIMAGE
 - 24040000 - 24060000 DRAM MIRROR
+- 24080000 - 24100000 OVERIMAGE MIRROR(?)
 
 # Miscellaneous
 
