@@ -98,6 +98,12 @@ The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practic
 - not access DRAM while the fill is in progress
 - the other SH2 must not access DRAM during that time as well
 
+# Undocumented mirroring
+
+24000000 - 24020000 DRAM
+24020000 - 24040000 OVERIMAGE
+24040000 - 24060000 DRAM MIRROR
+
 # Miscellaneous
 
 Tom Forsyth, programmer
