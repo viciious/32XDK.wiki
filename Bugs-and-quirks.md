@@ -63,7 +63,37 @@ The following address data not normally read When RV=1:
 * $2070 - $2073 (4 bytes)
 * $3070 - $3073 (4 bytes)
 
-Total of 12 bytes 
+Total of 12 bytes
+
+## DMA between MEGA Drive and 32
+
+SH2 contains a 2 channel DMA. If transfer request is set to auto request and is within the SH2 address space, transfer betwwen memories can be performed (at generation inside the DMA).
+
+When transfert request is done by an external request (DREQ), DMA transfer can be done by the dual address mode for:
+- channel 0 from FIFO to SH2-side RAM;
+- channel 1 PWM sound source pulse width register.
+
+DMA transfer can be done by the dual address mode. External requests should be used by the edge trigger, not the level trigger.
+
+<img width="803" alt="image" src="https://github.com/viciious/32XDK/assets/1173058/86992eb3-327d-45cc-bbc9-3725ea7333c5">
+
+DMA transfer from the MEGA Drive to 32X is done through the FIFO packaged 32X. If data is set to this FIFO from the MEGA Drive, transfer request (DREQ0) occurs for the DMA of SH2. In the SH2 side, DMA channel 0 is set in externalrequest and FIFO is specified and transferred to the source address.
+
+This sets data tot FIFO from the MEGA Drive side.
+
+CPU Write is the method for writing to FIFO by 68000 directly for each word. At a time, if the Full bit of the DREQ control register is 0 write is possible and if Full bit is 1 then it is FIFO Full.
+
+> When doing 68K to 32X DMA via the FIFO in the 32X, it has a tendency to lose data randomly. Specifically, the DREQ fails to trigger the DMA under unknown circumstances, which means the SH2 DMA stops. If you are checking the FIFO full flags, it will "stick" at full because the DMA is no longer emptying the FIFO.
+
+> I would guess that's why ob1 doesn't check the FIFO flag in SVDP. It's probably also the source of the occasional drop-outs in the video you see.
+
+> If you ignore the FIFO full flag, the next store to the FIFO "bumps" the hardware and DMA resumes... but you lose one word. On a DMA transfer of 65536 words, it typically lost between 20 and 120 words (usually closer to 20 than 120).
+
+> I'll try to find why it loses the DREQ, but it might be that this is something that will have to be worked around... a hardware bug not fixed before the production model chips were made.
+
+> A work around would be to send packets of data (say 256 words), don't check the FIFO full flag, and send extra words at the end to make sure the SH2 DMA finishes. Then put a checksum for the packet into the COMM registers. If the checksum is good, go on to the next packet, and if it's bad, retry the packet.
+
+https://gendev.spritesmind.net/forum/viewtopic.php?p=17527#p17527
 
 # Z80
 
