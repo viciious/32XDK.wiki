@@ -23,7 +23,7 @@ The 32X hardware manual tells you how many cycles for reading/writing various bl
 
 ![32xshot](https://github.com/user-attachments/assets/3d370fdf-a9d7-4a79-8e4e-4b774a0c9ede)
 
-The test code is based on variations of the following loop. Does four 32-bit words at a time, has some overhead but not too much. (Note that the index is scaled so +1 is the next 32-bit word.) When all memory accesses are from the cache this takes 11 cycles per iteration.
+The test code by bakemono is based on variations of the following loop. Does four 32-bit words at a time, has some overhead but not too much. (Note that the index is scaled so +1 is the next 32-bit word.) When all memory accesses are from the cache this takes 11 cycles per iteration.
 ```
 st02:
         mov [r1].d,r2
