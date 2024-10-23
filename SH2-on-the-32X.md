@@ -17,6 +17,10 @@ The SH2 has a five stage pipeline - each instruction takes (nearly always with a
 
 The 32X hardware manual tells you how many cycles for reading/writing various blocks in the SH2 address map. For example, reading SDRAM takes 12 cycles since it does a burst read, but only 2 cycles on a write since writes are not burst. Burst reading reads 8 words (one cache line) in one go of 12 cycles - or 1.5 cycles per word on average (the fastest non-cache memory can be read). However, even when reading a single word that is uncached, it still does a burst read - 8 words are read in 12 cycles, and the other 7 are tossed out. So reading an uncached word in SDRAM is the slowest thing you can do on the SH-2s. Keeping in mind the burst reads on the SH-2 is one of the key things to remember when designing code for the 32X when trying to get as much speed as possible.
 
+![image](https://github.com/user-attachments/assets/264398f2-8476-4353-9b2c-c5e3421f296c)
+
+> https://web.archive.org/web/20220714133147/https://www.sega-16.com/forum/showthread.php?34312-busting-32x-performance-myths
+
 # The division unit (DIVU)
 
 The hardware division unit can work in parallel with the rest of the CPU.
