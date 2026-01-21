@@ -132,7 +132,6 @@ The shift bit becomes invalid when the lower byte of the base address set in the
 
 The SH2's cannot access DRAM (VRAM) while the auto fill is executing. In practice, this means the following:
 - only one SH2 can use the filler
-- MUST run from cart
 - not access DRAM while the fill is in progress
 - the other SH2 must not access DRAM during that time as well
 
