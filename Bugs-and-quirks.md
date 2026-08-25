@@ -77,9 +77,9 @@ DMA transfer can be done by the dual address mode. External requests should be u
 
 <img width="803" alt="image" src="https://github.com/viciious/32XDK/assets/1173058/86992eb3-327d-45cc-bbc9-3725ea7333c5">
 
-DMA transfer from the MEGA Drive to 32X is done through the FIFO packaged 32X. If data is set to this FIFO from the MEGA Drive, transfer request (DREQ0) occurs for the DMA of SH2. In the SH2 side, DMA channel 0 is set in externalrequest and FIFO is specified and transferred to the source address.
+DMA transfer from the MEGA Drive to 32X is done through the FIFO packaged 32X. If data is set to this FIFO from the MEGA Drive, transfer request (DREQ0) occurs for the DMA of SH2. In the SH2 side, DMA channel 0 is set in external request and FIFO is specified and transferred to the source address.
 
-This sets data tot FIFO from the MEGA Drive side.
+This sets data to FIFO from the MEGA Drive side.
 
 CPU Write is the method for writing to FIFO by 68000 directly for each word. At a time, if the Full bit of the DREQ control register is 0 write is possible and if Full bit is 1 then it is FIFO Full.
 
