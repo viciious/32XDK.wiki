@@ -65,7 +65,7 @@ The following address data not normally read When RV=1:
 
 Total of 12 bytes
 
-## DMA between MEGA Drive and 32
+## DMA between MEGA Drive and 32x
 
 SH2 contains a 2 channel DMA. If transfer request is set to auto request and is within the SH2 address space, transfer betwwen memories can be performed (at generation inside the DMA).
 
