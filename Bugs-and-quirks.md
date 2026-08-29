@@ -83,25 +83,7 @@ This sets data to FIFO from the MEGA Drive side.
 
 CPU Write is the method for writing to FIFO by 68000 directly for each word. At a time, if the Full bit of the DREQ control register is 0 write is possible and if Full bit is 1 then it is FIFO Full.
 
-https://gendev.spritesmind.net/forum/viewtopic.php?p=17527#p17527
-
-Chilly Willy:
-> When doing 68K to 32X DMA via the FIFO in the 32X, it has a tendency to lose data randomly. Specifically, the DREQ fails to trigger the DMA under unknown circumstances, which means the SH2 DMA stops. If you are checking the FIFO full flags, it will "stick" at full because the DMA is no longer emptying the FIFO.
-
-> I would guess that's why ob1 doesn't check the FIFO flag in SVDP. It's probably also the source of the occasional drop-outs in the video you see.
-
-> If you ignore the FIFO full flag, the next store to the FIFO "bumps" the hardware and DMA resumes... but you lose one word. On a DMA transfer of 65536 words, it typically lost between 20 and 120 words (usually closer to 20 than 120).
-
-> I'll try to find why it loses the DREQ, but it might be that this is something that will have to be worked around... a hardware bug not fixed before the production model chips were made.
-
-> A work around would be to send packets of data (say 256 words), don't check the FIFO full flag, and send extra words at the end to make sure the SH2 DMA finishes. Then put a checksum for the packet into the COMM registers. If the checksum is good, go on to the next packet, and if it's bad, retry the packet.
-
-https://gendev.spritesmind.net/forum/viewtopic.php?t=3206
-
-ob1:
-> I've noted that I had to wait some time between setting CPU WRITE ($A15107b.2) and the first transfer from 68k to DREQ FIFO.
-11 NOPs seems to be the bare minimal, but I'm more at ease with ~100 cycles.
-This delay might be needed for the DREQ circuitry to warm-up, or the SH2 to get all the needed infos.
+https://gendev.spritesmind.net/forum/viewtopic.php?t=95&start=165
 
 # Z80
 
