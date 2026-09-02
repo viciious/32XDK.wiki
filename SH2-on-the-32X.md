@@ -50,6 +50,8 @@ The ROM is physically accessed by the bus controller as non-burst single reads o
 
 If you don't do sparse reads, the cache WILL help, so the extra cycles spent reading the cache line finally pay off. You might say "But, filling the cache line does the same access cycle as regular reads, so how can it be saving time?" Filling a cache line is handled by the bus interface controller, and has no extra overhead associated with the decode and processing of commands by the SH2. It simply does back to back accesses to fill the cache line. The SH2 will then do its normal read, but straight from the cache, which is a special access that completes much more quickly than a normal read cycle not from the cache. The cache was designed so that accessing it doesn't disrupt the pipeline... no stalls waiting on data read/write.
 
+More: https://github.com/jsgroth/jgenesis/issues/493#issuecomment-3137911034
+
 # The division unit (DIVU)
 
 The hardware division unit can work in parallel with the rest of the CPU.
