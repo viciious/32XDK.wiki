@@ -7,15 +7,15 @@
 - "Cost" means the extra cycles over an identical loop with nops in place of the section under test. All results were checked with checksums.
 
 ## Summary/rules of thumb
-1. A 32-bit multiply (dmuls.l/mul.l) costs 3 cycles no matter what. Use muls.w (1 cycle) whenever both operands fit in 16 bits.
-2. Don't read the result too soon. Put 3 other instructions between a 32-bit multiply and its sts (1 after muls.w). Reading it immediately wastes 2–4 cycles.
+1. A 32-bit multiply (`dmuls.l`/`mul.l`) costs 3 cycles no matter what. Use `muls.w` (1 cycle) whenever both operands fit in 16 bits.
+2. Don't read the result too soon. Put 3 other instructions between a 32-bit multiply and its sts (1 after `muls.w`). Reading it immediately wastes 2–4 cycles.
 3. Read the `MAC` as rarely as possible. Each sts costs at least 1 cycle and can stall. Accumulating with `mac.w` and reading once saves ≈1 per readout avoided; `mac.w` from memory costs about the same as just loading the operands. Pairing (`dmuls.l`; `mul.l`; `sts mach`; `sts macl`) still needs two `sts`. It saves 1–2 cycles because the second multiply fills the first one's stall, not because it reads less.
 4. In hand asm, put `sts` and `muls.w` on 4-byte-aligned addresses. They cost +1 cycle in the second half of a longword (addr%4==2). `dmuls.l`, `mul.l` and a single `mac.w`/`mac.l` cost the same at any alignment. Two chained `mac.w` are 1 cycle cheaper when the first one is at addr%4==2, unless an `sts` reads the result right after them.
 5. For an even-length chain, start it at addr%4==2 so that the cheap slots line up; it saves 1 cycle (`mac.w`) or 2 (`mac.l`).
 
 ## Measured facts
 
-Cost = cycles the instruction takes (a nop takes 1). "Waits" = stall cycles on top of that, when the instruction needs a result that isn't ready yet.
+Cost = cycles the instruction takes (a `nop` takes 1). "Waits" = stall cycles on top of that, when the instruction needs a result that isn't ready yet.
 
 | Instruction or sequence | Cost |
 |---|---|
