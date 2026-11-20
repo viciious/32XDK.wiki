@@ -128,7 +128,7 @@ The savings were measured with the multiplies and `sts` adjacent; these exact se
    ```
    Put the `muls.w` at a 4-byte-aligned address, or it costs 1 extra cycle.
 
-2. `dmuls.l` → `mul.l` (saves 2 cycles over reading `a*b` before the `mul.l`). Keeps the high half of a*b and the low half of `c*d`:
+2. `dmuls.l` → `mul.l` (saves 2 cycles over reading `a*b` before the `mul.l`). Keeps the high half of `a*b` and the low half of `c*d`:
    ```
        ! r4 = a, r5 = b, r6 = c, r7 = d
        dmuls.l r4,r5       ! MACH:MACL = a*b
