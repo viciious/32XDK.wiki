@@ -11,6 +11,7 @@
 2. Don't read the result too soon. Put 3 other instructions between a 32-bit multiply and its sts (1 after muls.w). Reading it immediately wastes 2–4 cycles.
 3. Read the `MAC` as rarely as possible. Each sts costs at least 1 cycle and can stall. Accumulating with `mac.w` and reading once saves ≈1 per readout avoided; `mac.w` from memory costs about the same as just loading the operands. Pairing (`dmuls.l`; `mul.l`; `sts mach`; `sts macl`) still needs two `sts`. It saves 1–2 cycles because the second multiply fills the first one's stall, not because it reads less.
 4. In hand asm, put `sts` and `muls.w` on 4-byte-aligned addresses. They cost +1 cycle in the second half of a longword (addr%4==2). `dmuls.l`, `mul.l` and a single `mac.w`/`mac.l` cost the same at any alignment. Two chained `mac.w` are 1 cycle cheaper when the first one is at addr%4==2, unless an `sts` reads the result right after them.
+5. For an even-length chain, start it at addr%4==2 so that the cheap slots line up; it saves 1 cycle (`mac.w`) or 2 (`mac.l`).
 
 ## Measured facts
 
@@ -33,6 +34,10 @@ Cost = cycles the instruction takes (a nop takes 1). "Waits" = stall cycles on t
 | `mac.w @Rm+,@Rn+` (cache hit) | 3 cycles at any alignment, the same as its 2 `mov.w` loads: the multiply-add is free |
 | `mac.l @Rm+,@Rn+` (cache hit) | 3 cycles at any alignment, including its two 32-bit reads |
 | two chained `mac.w` | 6 cycles if the first is at addr%4==0, 5 if it is at addr%4==2 |
+| a `mac.w` directly after another `mac.w` | 2 cycles at addr%4==0, 3 at addr%4==2 (reads included) |
+| a `mac.l` directly after another `mac.l` | 3 cycles at addr%4==0, 5 at addr%4==2 (reads included) |
+| chain of 8 `mac.w` | 20 cycles starting at addr%4==2, 21 at addr%4==0: 2.5 per product |
+| chain of 8 `mac.l` | 30 cycles starting at addr%4==2, 32 at addr%4==0: ≈4 per product |
 | two `mac.w` with a `nop` between them | 6 cycles for the two `mac.w`, at any alignment |
 | `sts macl` right after two chained `mac.w` | 1 cycle if the chain starts at addr%4==0, 3 if it starts at addr%4==2 |
 | `lds` + final `sts` around a `mac.w` chain | ≈1 extra cycle in total |
@@ -105,7 +110,7 @@ Two register multiplies with their reads take about 12 cycles (paired `dmuls.l; 
 
 The claim: one multiply costs 3 clocks, a second only 2 more (Tom Forsyth). On real hardware the multiplies themselves never overlap: a 32-bit multiply always costs 3, a `muls.w` 1. The measured savings come from elsewhere:
 - Pairing: issue the second multiply before reading the first, then read both results after a single wait. `dmuls.l` → `muls.w` saves 1 cycle (10.08 vs 11.10). `dmuls.l → mul.l` saves 2 (12.10 vs 14.10).
-- Two chained `mac.w @Rm+,@Rn+` starting at addr%4==2: 5 cycles for both, including their 4 memory reads. Here the claim holds. Starting at addr%4==0 they cost 6, and with a `nop` between them 6 at any alignment.
+- Chained `mac.w @Rm+,@Rn+`: here the claim holds. The first `mac.w` costs 3, and after that every pair costs 5, memory reads included. Each `mac.w` directly after another costs 2 at addr%4==0 and 3 at addr%4==2. Starting the chain at addr%4==2 gets 5 for the first pair as well (6 when it starts at addr%4==0, and 6 with a `nop` between the two). Measured chain costs, starting at addr%4==2 / addr%4==0: 2 → 5 / 6, 4 → 10 / 11, 6 → 15 / 16, 8 → 20 / 21.
 - The saving disappears if `sts` reads the result straight after the chain: `mac.w; mac.w; sts macl` costs 8 starting at addr%4==2 and 7 starting at addr%4==0. So when the chain is read right away, start it at addr%4==0.
 
 ## Keeping both results
@@ -152,3 +157,34 @@ The savings were measured with the multiplies and `sts` adjacent; these exact se
        sts     macl,r0     ! r0 = a[0]*b[0] + a[1]*b[1]
    ```
    The S flag must be clear (`clrs`) for plain, non-saturating accumulation. To start from a value instead of 0, use `lds rX,macl` (and `lds rY,mach`) instead of `clrmac`.
+
+#### Fastest `mac.w` loop.
+
+Every cost below was measured, except where noted.
+```
+! r4 = a (int16_t *), r5 = b (int16_t *), r6 = n / 8 (n a multiple of 8)
+! returns sum(a[i] * b[i]) in r0 (MACH holds the high half)
+dot16:
+    clrmac
+    stc     sr,r0       ! clear S: plain 64-bit accumulate, no saturation
+    mov     #-3,r1      ! (clrs is SH-3 only: illegal on the SH-2)
+    and     r1,r0
+    ldc     r0,sr
+    .balignw 4,0x0009   ! loop label at addr%4==0
+1:  dt      r6          ! addr%4==0; mac.w doesn't touch T
+    mac.w   @r4+,@r5+   ! addr%4==2: the chain starts here
+    mac.w   @r4+,@r5+
+    mac.w   @r4+,@r5+
+    mac.w   @r4+,@r5+
+    mac.w   @r4+,@r5+
+    mac.w   @r4+,@r5+
+    mac.w   @r4+,@r5+
+    mac.w   @r4+,@r5+
+    bf      1b          ! taken: 3 cycles
+    rts
+    sts     macl,r0     ! read once, after the loop
+```
+- The 8 `mac.w` cost 20 cycles (chain starting at addr%4==2), plus `dt` 1 and the taken `bf` 3: 24 cycles per 8 products, 16 memory reads included. That is 3 cycles per product.
+- `dt` goes at the top of the loop. Between the `mac.w`s it would break the chain, and at the end it would make the chain start at addr%4==0 (21 instead of 20).
+- The loop as a whole was not timed; its cost is the sum of the measured parts. The final `sts` runs once and costs at most 3 cycles.
+- For `mac.l` (32-bit data), use the same layout with 8 `mac.l`: 30 cycles per 8 products, ≈4 per product.
