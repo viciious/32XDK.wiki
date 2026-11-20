@@ -126,7 +126,7 @@ The savings were measured with the multiplies and `sts` adjacent; these exact se
        sts     mach,r1     ! r1 = (a*b) >> 32
        sts     macl,r2     ! r2 = c*d
    ```
-   Put the muls.w at a 4-byte-aligned address, or it costs 1 extra cycle.
+   Put the `muls.w` at a 4-byte-aligned address, or it costs 1 extra cycle.
 
 2. `dmuls.l` → `mul.l` (saves 2 cycles over reading `a*b` before the `mul.l`). Keeps the high half of a*b and the low half of `c*d`:
    ```
@@ -146,4 +146,4 @@ The savings were measured with the multiplies and `sts` adjacent; these exact se
        mac.w   @r4+,@r5+   ! += a[1]*b[1]
        sts     macl,r0     ! r0 = a[0]*b[0] + a[1]*b[1]
    ```
-   The S flag must be clear (clrs) for plain, non-saturating accumulation. To start from a value instead of 0, use `lds rX,macl` (and `lds rY,mach`) instead of `clrmac`.
+   The S flag must be clear (`clrs`) for plain, non-saturating accumulation. To start from a value instead of 0, use `lds rX,macl` (and `lds rY,mach`) instead of `clrmac`.
