@@ -134,4 +134,4 @@ Tom Forsyth, programmer
 
 > People came up to me afterwards and said how bizarre it was to see someone coding live on-stage at a dev conference. In retrospect it was only because the tools were so reliable that it was a sane thing to do!
 
-![page 225 of the programming manual](https://github.com/viciious/32XDK/assets/1173058/221faa3e-a151-4e40-8542-215fed7cb330)
+[More info here](https://github.com/viciious/32XDK/wiki/Multiply%E2%80%90accumulate-(MAC)-Unit)
