@@ -10,7 +10,7 @@
 1. A 32-bit multiply (dmuls.l/mul.l) costs 3 cycles no matter what. Use muls.w (1 cycle) whenever both operands fit in 16 bits.
 2. Don't read the result too soon. Put 3 other instructions between a 32-bit multiply and its sts (1 after muls.w). Reading it immediately wastes 2–4 cycles.
 3. Read the `MAC` as rarely as possible. Each sts costs at least 1 cycle and can stall. Accumulating with `mac.w` and reading once saves ≈1 per readout avoided; `mac.w` from memory costs about the same as just loading the operands. Pairing (`dmuls.l`; `mul.l`; `sts mach`; `sts macl`) still needs two `sts`. It saves 1–2 cycles because the second multiply fills the first one's stall, not because it reads less.
-4. In hand asm, put `sts` and `muls.w` on 4-byte-aligned addresses. They cost +1 cycle in the second half of a longword (addr%4==2). `dmuls.l` and `mul.l` cost the same at any alignment.
+4. In hand asm, put `sts` and `muls.w` on 4-byte-aligned addresses. They cost +1 cycle in the second half of a longword (addr%4==2). `dmuls.l`, `mul.l` and a single `mac.w`/`mac.l` cost the same at any alignment. Two chained `mac.w` are 1 cycle cheaper when the first one is at addr%4==2, unless an `sts` reads the result right after them.
 
 ## Measured facts
 
@@ -22,7 +22,7 @@ Cost = cycles the instruction takes (a nop takes 1). "Waits" = stall cycles on t
 | `muls.w` | 1 cycle (2 if at addr%4==2) |
 | `sts mach` / `sts macl` | 1 cycle (2 if at addr%4==2), plus any wait for the result |
 | `sts` right after a 32-bit multiply | waits 2–4 extra cycles |
-| `sts` 2 instructions after a 32-bit multiply (sts at addr%4==0) or 3 (otherwise) | no wait |
+| `sts` 2 instructions after a 32-bit multiply (`sts` at addr%4==0) or 3 (otherwise) | no wait |
 | `sts` right after `muls.w` | waits 1 extra cycle; 1 instruction in between removes it |
 | MACH vs MACL | ready at the same time |
 | two 32-bit multiplies back to back | 6 cycles, the same as when separated |
@@ -30,7 +30,11 @@ Cost = cycles the instruction takes (a nop takes 1). "Waits" = stall cycles on t
 | `dmuls.l` right after `muls.w` | no wait (as in SH7604 manual Fig 7.58) |
 | `mul.l` / `muls.w` | write MACL only, MACH is unchanged |
 | `mov.w @Rn+` (cache hit) | ≈1.5 cycles |
-| `mac.w @Rm+,@Rn+` (cache hit) | ≈3 cycles, the same as its 2 loads: the multiply-add is free |
+| `mac.w @Rm+,@Rn+` (cache hit) | 3 cycles at any alignment, the same as its 2 `mov.w` loads: the multiply-add is free |
+| `mac.l @Rm+,@Rn+` (cache hit) | 3 cycles at any alignment, including its two 32-bit reads |
+| two chained `mac.w` | 6 cycles if the first is at addr%4==0, 5 if it is at addr%4==2 |
+| two `mac.w` with a `nop` between them | 6 cycles for the two `mac.w`, at any alignment |
+| `sts macl` right after two chained `mac.w` | 1 cycle if the chain starts at addr%4==0, 3 if it starts at addr%4==2 |
 | `lds` + final `sts` around a `mac.w` chain | ≈1 extra cycle in total |
 
 ## Other patterns
@@ -101,7 +105,8 @@ Two register multiplies with their reads take about 12 cycles (paired `dmuls.l; 
 
 The claim: one multiply costs 3 clocks, a second only 2 more (Tom Forsyth). On real hardware the multiplies themselves never overlap: a 32-bit multiply always costs 3, a `muls.w` 1. The measured savings come from elsewhere:
 - Pairing: issue the second multiply before reading the first, then read both results after a single wait. `dmuls.l` → `muls.w` saves 1 cycle (10.08 vs 11.10). `dmuls.l → mul.l` saves 2 (12.10 vs 14.10).
-- Two `mac.w @Rm+,@Rn+` from memory: ≈6 cycles in total, the same as just loading their 4 operands, so the two multiply-adds themselves cost ≈0 extra.
+- Two chained `mac.w @Rm+,@Rn+` starting at addr%4==2: 5 cycles for both, including their 4 memory reads. Here the claim holds. Starting at addr%4==0 they cost 6, and with a `nop` between them 6 at any alignment.
+- The saving disappears if `sts` reads the result straight after the chain: `mac.w; mac.w; sts macl` costs 8 starting at addr%4==2 and 7 starting at addr%4==0. So when the chain is read right away, start it at addr%4==0.
 
 ## Keeping both results
 
