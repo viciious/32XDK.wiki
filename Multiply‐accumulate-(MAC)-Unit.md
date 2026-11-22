@@ -4,7 +4,7 @@
 - Every test was a loop of exactly 12 instructions at the same 16-byte alignment, run 1000 × 475 times, with code and data in cache.
 - Timing came from the SH-2 watchdog timer (Fs/4096).
 - The calibration loop (8 `nop` + 2 `add` + `dt` + taken `bf`) measured 14.06 cycles against 14 expected. Two runs agreed within ±0.02.
-- "Cost" means the extra cycles over an identical loop with nops in place of the section under test. All results were checked with checksums.
+- "Cost" means the extra cycles over an identical loop with nops in place of the section under test.
 
 ## Summary/rules of thumb
 1. A 32-bit multiply (`dmuls.l`/`mul.l`) costs 3 cycles no matter what. Use `muls.w` (1 cycle) whenever both operands fit in 16 bits.
@@ -117,7 +117,7 @@ The claim: one multiply costs 3 clocks, a second only 2 more (Tom Forsyth). On r
 ## Keeping both results
 
 `dmuls.l` writes `MACH` and `MACL`. `muls.w` and `mul.l' write only `MACL`.
-- `dmuls.l` → `muls.w`: both are usable. MACH keeps the high 32 bits of the `dmuls.l` product; MACL holds the full 32-bit `muls.w` product. The low 32 bits of the `dmuls.l` product are lost. This is the pairing pattern: `dmuls.l a,b; <2 insns>; muls.w c,d; <1 insn>; sts mach,r1; sts macl,r2` gives `(a*b)>>32` and `c*d`. Verified with checksums; `dmuls.l`; `muls.w`; `sts`; `sts` measured 10.08.
+- `dmuls.l` → `muls.w`: both are usable. MACH keeps the high 32 bits of the `dmuls.l` product; MACL holds the full 32-bit `muls.w` product. The low 32 bits of the `dmuls.l` product are lost. This is the pairing pattern: `dmuls.l a,b; <2 insns>; muls.w c,d; <1 insn>; sts mach,r1; sts macl,r2` gives `(a*b)>>32` and `c*d`.
 - `mac.w` → `mac.w`: the products are added into `MACH:MACL`, so only their sum is kept, not each product. Use it for dot products and sums of products.
 
 _`muls.w` or `mul.l` as the second multiply?_
