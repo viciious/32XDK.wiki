@@ -48,7 +48,7 @@ If you have a routine which performs many small writes and your CPU is in split-
 
 ### Assembly optimizations
 
-http://cyberwarriorx.com/sh2-assembly-optimizations
+https://web.archive.org/web/20260417144555/http://cyberwarriorx.com/sh2-assembly-optimizations
 
 ## Bus bandwidth optimization
 
